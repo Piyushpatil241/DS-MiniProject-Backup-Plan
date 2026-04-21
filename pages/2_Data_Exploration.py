@@ -87,9 +87,14 @@ st.header("Correlation Analysis")
 # Select only numeric columns
 numeric_df = df.select_dtypes(include=['int64', 'float64'])
 
-fig6, ax6 = plt.subplots(figsize=(10, 6))
-sns.heatmap(numeric_df.corr(), annot=True, cmap='coolwarm', ax=ax6)
-st.pyplot(fig6)
+# fig6, ax6 = plt.subplots(figsize=(10, 6))
+# sns.heatmap(numeric_df.corr(), annot=True, cmap='coolwarm', ax=ax6)
+# st.pyplot(fig6)
+
+corr_matrix = numeric_df.corr()
+
+# Display as table
+st.dataframe(corr_matrix)
 
 # -------------------------------
 # Insights
